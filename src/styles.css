@@ -1,4 +1,4 @@
-@import "tailwindcss" source(none);
+/* @import "tailwindcss" source(none); */
 @source "../src";
 @import "tw-animate-css";
 
@@ -94,13 +94,11 @@
   --sidebar-accent-foreground: var(--deep-navy);
   --sidebar-border: oklch(0.89600 0.01700 94.00);
   --sidebar-ring: var(--gold);
-  --gradient-hero: linear-gradient(
-    90deg,
-    color-mix(in oklab, var(--deep-navy) 96%, transparent) 0%,
-    color-mix(in oklab, var(--deep-navy) 88%, transparent) 38%,
-    color-mix(in oklab, var(--deep-navy) 55%, transparent) 72%,
-    color-mix(in oklab, var(--deep-navy) 32%, transparent) 100%
-  );
+  --gradient-hero: linear-gradient(90deg,
+      color-mix(in oklab, var(--deep-navy) 96%, transparent) 0%,
+      color-mix(in oklab, var(--deep-navy) 88%, transparent) 38%,
+      color-mix(in oklab, var(--deep-navy) 55%, transparent) 72%,
+      color-mix(in oklab, var(--deep-navy) 32%, transparent) 100%);
   --shadow-header: 0 8px 26px -16px color-mix(in oklab, var(--deep-navy) 36%, transparent);
   --shadow-card: 0 12px 30px -20px color-mix(in oklab, var(--deep-navy) 40%, transparent);
 }
@@ -1008,12 +1006,12 @@
 }
 
 /* Address card occupies both rows on the left */
-.contact-details--standalone > .contact-card:first-child {
+.contact-details--standalone>.contact-card:first-child {
   grid-row: 1 / 3;
 }
 
 /* All standalone cards: flex row, icon + text side-by-side */
-.contact-details--standalone > .contact-card {
+.contact-details--standalone>.contact-card {
   display: flex;
   flex-direction: row;
   gap: 1rem;
@@ -1021,18 +1019,18 @@
 }
 
 /* Address card: icon at top since content is long */
-.contact-details--standalone > .contact-card:first-child {
+.contact-details--standalone>.contact-card:first-child {
   align-items: flex-start;
   grid-row: 1 / 3;
 }
 
 /* Email & Phone cards: icon vertically centered with the short text */
-.contact-details--standalone > .contact-card:not(:first-child) {
+.contact-details--standalone>.contact-card:not(:first-child) {
   align-items: center;
 }
 
 /* Keep icon box from shrinking */
-.contact-details--standalone > .contact-card > .contact-card__icon {
+.contact-details--standalone>.contact-card>.contact-card__icon {
   flex: 0 0 auto;
 }
 
@@ -1154,7 +1152,7 @@
   color: var(--color-ivory);
 }
 
-.site-footer__brand > p {
+.site-footer__brand>p {
   max-width: 17rem;
   margin: 1rem 0 0;
   color: color-mix(in oklab, var(--color-ivory) 72%, transparent);
@@ -1284,7 +1282,7 @@
     pointer-events: auto;
   }
 
-  .mobile-navigation > a {
+  .mobile-navigation>a {
     display: flex;
     min-height: 3.1rem;
     align-items: center;
@@ -1294,7 +1292,7 @@
     font-size: 0.9rem;
   }
 
-  .mobile-navigation > a svg {
+  .mobile-navigation>a svg {
     width: 1rem;
     color: var(--color-gold);
   }
@@ -1384,12 +1382,10 @@
   }
 
   .hero-section__veil {
-    background: linear-gradient(
-      90deg,
-      color-mix(in oklab, var(--deep-navy) 94%, transparent) 0%,
-      color-mix(in oklab, var(--deep-navy) 84%, transparent) 66%,
-      color-mix(in oklab, var(--deep-navy) 68%, transparent) 100%
-    );
+    background: linear-gradient(90deg,
+        color-mix(in oklab, var(--deep-navy) 94%, transparent) 0%,
+        color-mix(in oklab, var(--deep-navy) 84%, transparent) 66%,
+        color-mix(in oklab, var(--deep-navy) 68%, transparent) 100%);
   }
 
   .hero-section__inner {
@@ -1590,13 +1586,13 @@
     grid-template-columns: 1fr;
   }
 
-  .contact-details--standalone > .contact-card:first-child {
+  .contact-details--standalone>.contact-card:first-child {
     grid-row: auto;
   }
 
   /* On mobile all cards look the same — icon centered with the text */
-  .contact-details--standalone > .contact-card:first-child,
-  .contact-details--standalone > .contact-card:not(:first-child) {
+  .contact-details--standalone>.contact-card:first-child,
+  .contact-details--standalone>.contact-card:not(:first-child) {
     align-items: flex-start;
   }
 
