@@ -202,7 +202,7 @@
 
 .brand-lockup {
   display: inline-flex;
-  min-width: 13rem;
+  min-width: 0;
   align-items: center;
   gap: 0.65rem;
   color: var(--color-deep-navy);
@@ -210,11 +210,11 @@
 }
 
 .brand-lockup img {
-  width: 3.7rem;
-  height: 3.7rem;
+  width: auto;
+  height: 3.5rem;
+  max-width: 11rem;
   flex: 0 0 auto;
-  border-radius: 0.25rem;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .brand-lockup__name {
@@ -999,6 +999,43 @@
   width: 0.9rem;
 }
 
+/* ── Standalone contact layout (no form) ──────────────────────────── */
+.contact-details--standalone {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  max-width: 56rem;
+}
+
+/* Address card occupies both rows on the left */
+.contact-details--standalone > .contact-card:first-child {
+  grid-row: 1 / 3;
+}
+
+/* All standalone cards: flex row, icon + text side-by-side */
+.contact-details--standalone > .contact-card {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+/* Address card: icon at top since content is long */
+.contact-details--standalone > .contact-card:first-child {
+  align-items: flex-start;
+  grid-row: 1 / 3;
+}
+
+/* Email & Phone cards: icon vertically centered with the short text */
+.contact-details--standalone > .contact-card:not(:first-child) {
+  align-items: center;
+}
+
+/* Keep icon box from shrinking */
+.contact-details--standalone > .contact-card > .contact-card__icon {
+  flex: 0 0 auto;
+}
+
 .contact-form {
   padding: clamp(1.25rem, 3vw, 2.25rem);
   border: 1px solid color-mix(in oklab, var(--color-navy) 12%, transparent);
@@ -1200,12 +1237,12 @@
   }
 
   .brand-lockup {
-    min-width: 11rem;
+    min-width: 0;
   }
 
   .brand-lockup img {
-    width: 3.2rem;
-    height: 3.2rem;
+    height: 3rem;
+    max-width: 9.5rem;
   }
 }
 
@@ -1329,8 +1366,8 @@
   }
 
   .brand-lockup img {
-    width: 2.9rem;
-    height: 2.9rem;
+    height: 2.6rem;
+    max-width: 8rem;
   }
 
   .brand-lockup__name {
@@ -1547,6 +1584,20 @@
 
   .contact-card:first-child {
     grid-column: auto;
+  }
+
+  .contact-details--standalone {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-details--standalone > .contact-card:first-child {
+    grid-row: auto;
+  }
+
+  /* On mobile all cards look the same — icon centered with the text */
+  .contact-details--standalone > .contact-card:first-child,
+  .contact-details--standalone > .contact-card:not(:first-child) {
+    align-items: flex-start;
   }
 
   .contact-form {

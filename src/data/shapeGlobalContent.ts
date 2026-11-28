@@ -161,8 +161,7 @@ export const siteContent = {
       "Velachery, Chennai – 600042,",
       "Tamil Nadu, India.",
     ],
-    mapUrl:
-      "https://www.google.com/maps/search/?api=1&query=No.+129%2C+Murughu+Nagar%2C+6th+Street%2C+Velachery%2C+Chennai+600042%2C+Tamil+Nadu%2C+India",
+    mapUrl: "https://maps.app.goo.gl/T5YoMpH6vWCZCSxF7",
     formTitle: "Send an enquiry",
     formNote: "Submitting prepares an email draft. This website does not send messages directly.",
     fields: [

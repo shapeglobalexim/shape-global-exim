@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -30,12 +30,11 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import heroImage from "@/assets/logistics-hero.webp";
 import portImage from "@/assets/supply-chain-port.webp";
-import companyLogo from "@/assets/shape-global-exim-logo.jpeg.asset.json";
 import { siteContent } from "@/data/shapeGlobalContent";
+
+const companyLogo = { url: "/shape-global-exim-logo.jpg" };
 
 const iconMap: Record<string, LucideIcon> = {
   Car,
@@ -88,8 +87,7 @@ function BrandLockup({ footer = false }: { footer?: boolean }) {
       href="#home"
       aria-label={`${siteContent.brand.name} — Home`}
     >
-      <img src={companyLogo.url} alt="" />
-      <span className="brand-lockup__name">{siteContent.brand.name}</span>
+      <img src={companyLogo.url} alt={siteContent.brand.name} />
     </a>
   );
 }
@@ -405,25 +403,6 @@ function ContactCard({
 }
 
 function ContactSection() {
-  const [emailDraft, setEmailDraft] = useState("");
-
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const subject = `${String(formData.get("subject"))} — ${String(formData.get("name"))}`;
-    const body = [
-      `Name: ${String(formData.get("name"))}`,
-      `Email: ${String(formData.get("email"))}`,
-      `Phone: ${String(formData.get("phone"))}`,
-      "",
-      String(formData.get("message")),
-    ].join("\n");
-
-    setEmailDraft(
-      `mailto:${siteContent.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
-    );
-  };
-
   return (
     <section className="section contact-section" id="contact" aria-labelledby="section-title-contact">
       <div className="content-wrap">
@@ -433,76 +412,28 @@ function ContactSection() {
           title={siteContent.contact.title}
           description={siteContent.contact.description}
         />
-        <div className="contact-grid">
-          <div className="contact-details" data-reveal>
-            <ContactCard icon={MapPin} label="Visit us">
-              <span className="contact-card__value">{siteContent.contact.company}</span>
-              <address>
-                {siteContent.contact.addressLines.map((line) => (
-                  <span key={line}>{line}</span>
-                ))}
-              </address>
-              <a className="contact-card__link" href={siteContent.contact.mapUrl} target="_blank" rel="noreferrer">
-                Get directions <ArrowUpRight aria-hidden="true" />
-              </a>
-            </ContactCard>
-            <ContactCard icon={Mail} label="Email">
-              <a className="contact-card__value" href={`mailto:${siteContent.contact.email}`}>
-                {siteContent.contact.email}
-              </a>
-            </ContactCard>
-            <ContactCard icon={MessageCircle} label="Phone">
-              <a className="contact-card__value" href={`tel:${siteContent.contact.telephoneLink}`}>
-                {siteContent.contact.phone}
-              </a>
-            </ContactCard>
-          </div>
-          <form className="contact-form" onSubmit={handleSubmit} data-reveal>
-            <div className="contact-form__heading">
-              <p className="section-heading__eyebrow">{siteContent.contact.company}</p>
-              <h3>{siteContent.contact.formTitle}</h3>
-            </div>
-            <p className="contact-form__note">{siteContent.contact.formNote}</p>
-            <div className="contact-form__fields">
-              {siteContent.contact.fields.map((field) => (
-                <label
-                  className={`contact-field${field.type === "textarea" ? " contact-field--wide" : ""}`}
-                  key={field.name}
-                  htmlFor={`contact-${field.name}`}
-                >
-                  <span>{field.label}</span>
-                  {field.type === "textarea" ? (
-                    <Textarea
-                      id={`contact-${field.name}`}
-                      name={field.name}
-                      placeholder={field.placeholder}
-                      required
-                      rows={4}
-                    />
-                  ) : (
-                    <Input
-                      id={`contact-${field.name}`}
-                      name={field.name}
-                      type={field.type}
-                      placeholder={field.placeholder}
-                      required
-                      autoComplete={field.name === "name" ? "name" : field.name === "email" ? "email" : undefined}
-                    />
-                  )}
-                </label>
+        <div className="contact-details contact-details--standalone" data-reveal>
+          <ContactCard icon={MapPin} label="Visit us">
+            <span className="contact-card__value">{siteContent.contact.company}</span>
+            <address>
+              {siteContent.contact.addressLines.map((line) => (
+                <span key={line}>{line}</span>
               ))}
-            </div>
-            <Button className="contact-form__submit button-gold" type="submit">
-              {siteContent.contact.submitAction}
-              <ArrowRight aria-hidden="true" />
-            </Button>
-            {emailDraft ? (
-              <p className="contact-form__status" role="status" aria-live="polite">
-                <span>{siteContent.contact.draftReady}</span>
-                <a href={emailDraft}>{siteContent.contact.emailDraftAction}</a>
-              </p>
-            ) : null}
-          </form>
+            </address>
+            <a className="contact-card__link" href={siteContent.contact.mapUrl} target="_blank" rel="noreferrer">
+              Get directions <ArrowUpRight aria-hidden="true" />
+            </a>
+          </ContactCard>
+          <ContactCard icon={Mail} label="Email">
+            <a className="contact-card__value" href={`mailto:${siteContent.contact.email}`}>
+              {siteContent.contact.email}
+            </a>
+          </ContactCard>
+          <ContactCard icon={MessageCircle} label="Phone">
+            <a className="contact-card__value" href={`tel:${siteContent.contact.telephoneLink}`}>
+              {siteContent.contact.phone}
+            </a>
+          </ContactCard>
         </div>
       </div>
     </section>
@@ -589,7 +520,7 @@ export function ShapeGlobalHome() {
       <main>
         <HeroSection />
         <OverviewSection />
-        <HighlightsSection />
+        {/* <HighlightsSection /> */}
         <ServicesSection />
         <IndustriesSection />
         <WhyChooseUsSection />
