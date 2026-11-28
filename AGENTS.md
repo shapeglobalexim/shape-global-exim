@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App structure
+
+- Keep company page copy and repeated section data in `src/data/shapeGlobalContent.ts`, separate from React presentation, so content changes do not require editing layout code.
